@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d6efd">
+  <title>AvvisoPrezzo - Monitora i prezzi e ricevi avvisi</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🏷️</span>
+        <div>
+          <h1>AvvisoPrezzo</h1>
+          <p class="subtitle">Monitora i prezzi e ricevi un avviso quando scendono sotto la cifra che hai scelto</p>
+        </div>
+      </div>
+      <button id="notifBtn" class="btn btn-secondary" type="button">Attiva avvisi nel browser</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="addSection">
+      <h2>Aggiungi un prodotto da seguire</h2>
+      <form id="addForm" novalidate>
+        <div class="field">
+          <label for="urlInput">URL del prodotto</label>
+          <input type="url" id="urlInput" placeholder="https://negozio.com/prodotto" required>
+        </div>
+        <div class="field">
+          <label for="nameInput">Nome (opzionale, viene letto dalla pagina)</label>
+          <input type="text" id="nameInput" placeholder="Es. Cuffie wireless">
+        </div>
+        <div class="field">
+          <label for="targetInput">Prezzo obiettivo (€)</label>
+          <input type="number" id="targetInput" min="0" step="0.01" placeholder="49.99" required>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="addBtn">Aggiungi e verifica prezzo</button>
+        </div>
+        <p id="addStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" id="controlsSection">
+      <div class="controls-row">
+        <div>
+          <label for="intervalSelect">Controllo automatico</label>
+          <select id="intervalSelect">
+            <option value="0">Disattivato</option>
+            <option value="5">Ogni 5 minuti</option>
+            <option value="15" selected>Ogni 15 minuti</option>
+            <option value="30">Ogni 30 minuti</option>
+          </select>
+        </div>
+        <div class="controls-actions">
+          <button id="checkAllBtn" class="btn btn-secondary" type="button">Verifica tutti ora</button>
+          <button id="clearAllBtn" class="btn btn-danger" type="button">Svuota lista</button>
+        </div>
+      </div>
+      <p id="lastCheck" class="muted">Ultimo controllo: mai</p>
+    </section>
+
+    <section class="card" id="listSection">
+      <h2>Prodotti seguiti <span id="countBadge" class="badge">0</span></h2>
+      <div id="emptyState" class="empty">
+        <p>Nessun prodotto seguito. Aggiungi il primo prodotto qui sopra.</p>
+      </div>
+      <div id="productList" class="product-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>I dati sono salvati solo nel tuo browser (localStorage). Le notifiche funzionano solo mentre la pagina è aperta (o in una scheda attiva).</p>
+    </div>
+  </footer>
+
+  <!-- Modal grafico -->
+  <div id="chartModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="chartTitle">Andamento del prezzo</h3>
+        <button id="closeChart" class="icon-btn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <canvas id="priceChart" height="260"></canvas>
+    </div>
+  </div>
+
+  <!-- Modal modifica obiettivo -->
+  <div id="editModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Modifica prezzo obiettivo</h3>
+        <button id="closeEdit" class="icon-btn" type="button" aria-label="Chiudi">✕</button>
+      </div>
+      <form id="editForm">
+        <div class="field">
+          <label for="editTarget">Nuovo prezzo obiettivo (€)</label>
+          <input type="number" id="editTarget" min="0" step="0.01" required>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
